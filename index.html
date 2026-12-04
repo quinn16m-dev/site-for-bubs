@@ -108,16 +108,263 @@ footer{padding:28px 20px;text-align:center;font-size:.85rem;color:#e9e5d7;backgr
         <p class="letter-from" style="margin-bottom:0;">Love, Quinn ♡</p>
       </div>
     </section>
-    <section class="search-area" id="find">
-      <div class="eyebrow">maybe a little winter adventure?</div>
-      <h2>Find a place</h2>
-      <p>Search for a place or address and open it on the google maps link.</p>
-      <form class="searchbox" id="placeForm">
-        <input id="placeInput" aria-label="Search for a place or address" placeholder="Enter a place or address…" autocomplete="street-address" required>
-        <button class="button" type="submit">Search address ↗</button>
-      </form>
-      <div class="result" id="placeResult" role="status" aria-live="polite"></div>
-    </section>
+<section class="section" id="find">
+  <div id="bear-gift-scene">
+    <style>
+      #bear-gift-scene {
+        background: linear-gradient(160deg,#f5eee5,#e8ddd0);
+        border-radius: 22px;
+        padding: 24px 14px 26px;
+        text-align: center;
+        color: #55463d;
+        overflow: hidden;
+        font-family: Georgia,serif;
+      }
+      #bear-gift-scene .eyebrow {
+        font: 10px Arial,sans-serif;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #9b8170;
+      }
+      #bear-gift-scene h2 {
+        font-size: 27px;
+        font-weight: 400;
+        margin: 8px 0 4px;
+      }
+      #bear-gift-scene .subtitle {
+        font: 12px Arial,sans-serif;
+        color: #987f70;
+      }
+      #bear-gift-scene .bear-stage {
+        position: relative;
+        width: min(100%,350px);
+        margin: 10px auto 0;
+      }
+      #bear-gift-scene svg {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      #bear-gift-scene .gift {
+        cursor: pointer;
+        outline: none;
+      }
+      #bear-gift-scene .gift:focus-visible {
+        filter: drop-shadow(0 0 5px #a86d54);
+      }
+      #bear-gift-scene .lid {
+        transform-box: view-box;
+        transform-origin: 175px 289px;
+        transition: transform .85s cubic-bezier(.22,.75,.25,1);
+      }
+      #bear-gift-scene.open .lid {
+        transform: translate(-22px,-105px) rotate(-22deg);
+      }
+      #bear-gift-scene .note {
+        opacity: 0;
+        transform: translateY(100px) scale(.88);
+        transform-origin: center;
+        transition:
+          opacity .45s ease .12s,
+          transform .9s cubic-bezier(.16,1,.3,1) .08s;
+        pointer-events: none;
+      }
+      #bear-gift-scene.open .note {
+        opacity: 1;
+        transform: translateY(-95px) scale(1);
+      }
+      #bear-gift-scene .prompt {
+        font: 11px Arial,sans-serif;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #9a8171;
+        margin-top: -2px;
+      }
+      #bear-gift-scene .reset {
+        border: 1px solid #b89b85;
+        background: #fffaf4;
+        color: #725747;
+        border-radius: 20px;
+        padding: 9px 17px;
+        font: 12px Arial,sans-serif;
+        margin-top: 13px;
+        cursor: pointer;
+      }
+      #bear-gift-scene .reset:hover {
+        background: #efe1d3;
+      }
+      #bear-gift-scene .sparkle {
+        animation: bearSparkle 2.5s ease-in-out infinite;
+      }
+      @keyframes bearSparkle {
+        0%,100% { opacity: .4; }
+        50% { opacity: 1; }
+      }
+      @media(prefers-reduced-motion:reduce) {
+        #bear-gift-scene * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+
+    <div class="eyebrow">A little surprise for you</div>
+    <h2>A Christmas present</h2>
+    <div class="subtitle">There's something special inside...</div>
+
+    <div class="bear-stage">
+      <svg viewBox="0 0 350 440" role="img"
+        aria-label="A teddy bear holding a Christmas present">
+        <defs>
+          <radialGradient id="bear-fur" cx="35%" cy="25%" r="75%">
+            <stop stop-color="#d7a878"/>
+            <stop offset=".65" stop-color="#b98252"/>
+            <stop offset="1" stop-color="#865638"/>
+          </radialGradient>
+          <radialGradient id="bear-muzzle" cx="35%" cy="25%" r="80%">
+            <stop stop-color="#f5dfc2"/>
+            <stop offset="1" stop-color="#d7b28d"/>
+          </radialGradient>
+          <linearGradient id="gift-red" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#d96d68"/>
+            <stop offset="1" stop-color="#a83f45"/>
+          </linearGradient>
+          <linearGradient id="gift-lid" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#e17b73"/>
+            <stop offset="1" stop-color="#b84c50"/>
+          </linearGradient>
+          <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#f4d99e"/>
+            <stop offset="1" stop-color="#c69a53"/>
+          </linearGradient>
+        </defs>
+
+        <ellipse cx="176" cy="406" rx="104" ry="13" fill="#9c806c" opacity=".2"/>
+
+        <g fill="#c49b65" class="sparkle">
+          <path d="M48 112l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+          <path d="M291 91l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/>
+          <path d="M286 242l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+          <circle cx="69" cy="253" r="3"/>
+          <circle cx="267" cy="143" r="2.5"/>
+        </g>
+
+        <!-- Bear body -->
+        <ellipse cx="174" cy="319" rx="82" ry="91" fill="url(#bear-fur)"/>
+        <ellipse cx="174" cy="337" rx="43" ry="53" fill="url(#bear-muzzle)" opacity=".95"/>
+
+        <!-- Legs -->
+        <ellipse cx="125" cy="380" rx="38" ry="30" fill="#a96f46"/>
+        <ellipse cx="220" cy="380" rx="38" ry="30" fill="#a96f46"/>
+        <ellipse cx="125" cy="384" rx="21" ry="15" fill="#d9b18b"/>
+        <ellipse cx="220" cy="384" rx="21" ry="15" fill="#d9b18b"/>
+
+        <!-- Arms -->
+        <path d="M111 271C75 282 73 326 104 340C123 348 143 330 143 311Z" fill="#b98252"/>
+        <path d="M236 271C272 282 275 326 244 340C225 348 205 330 205 311Z" fill="#b98252"/>
+
+        <!-- Ears -->
+        <circle cx="116" cy="104" r="37" fill="#9d673f"/>
+        <circle cx="232" cy="104" r="37" fill="#9d673f"/>
+        <circle cx="116" cy="105" r="22" fill="#d9ad83"/>
+        <circle cx="232" cy="105" r="22" fill="#d9ad83"/>
+
+        <!-- Head -->
+        <ellipse cx="174" cy="171" rx="91" ry="91" fill="url(#bear-fur)"/>
+
+        <!-- Face -->
+        <ellipse cx="174" cy="196" rx="43" ry="32" fill="url(#bear-muzzle)"/>
+        <ellipse cx="174" cy="185" rx="12" ry="9" fill="#49352c"/>
+        <path d="M174 194q-2 13-13 12m13-12q2 13 13 12"
+          fill="none" stroke="#72503e" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="143" cy="166" rx="6" ry="8" fill="#392a25"/>
+        <ellipse cx="205" cy="166" rx="6" ry="8" fill="#392a25"/>
+        <circle cx="141" cy="163" r="2" fill="#fff" opacity=".8"/>
+        <circle cx="203" cy="163" r="2" fill="#fff" opacity=".8"/>
+        <ellipse cx="120" cy="192" rx="12" ry="7" fill="#d98e83" opacity=".5"/>
+        <ellipse cx="228" cy="192" rx="12" ry="7" fill="#d98e83" opacity=".5"/>
+
+        <!-- Neck bow -->
+        <path d="M158 256Q137 237 132 255Q133 273 160 266Z" fill="#a8434b"/>
+        <path d="M190 256Q211 237 216 255Q215 273 188 266Z" fill="#a8434b"/>
+        <circle cx="174" cy="259" r="8" fill="#e0b56e"/>
+
+        <!-- Gift base -->
+        <rect x="105" y="292" width="140" height="103" rx="8"
+          fill="url(#gift-red)" stroke="#8f393e" stroke-width="2"/>
+        <rect x="163" y="292" width="25" height="103" fill="url(#ribbon)"/>
+        <rect x="105" y="292" width="140" height="18" rx="5"
+          fill="#e58b7d" opacity=".65"/>
+        <path d="M120 326h20m-20 9h20" stroke="#efb5a4"
+          opacity=".3" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Christmas note -->
+        <g class="note">
+          <rect x="111" y="288" width="128" height="91" rx="7"
+            fill="#fffaf0" stroke="#d9c4a7" stroke-width="2"/>
+          <path d="M126 304h98M126 313h85"
+            stroke="#e2d5c4" stroke-width="2" stroke-linecap="round"/>
+          <text x="175" y="337" text-anchor="middle"
+            fill="#a64b4d" font-size="13"
+            font-family="Georgia,serif" font-style="italic">Merry Christmas,</text>
+          <text x="175" y="357" text-anchor="middle"
+            fill="#a64b4d" font-size="18"
+            font-family="Georgia,serif" font-style="italic">love ❤️</text>
+        </g>
+
+        <!-- Opening lid -->
+        <g class="lid">
+          <rect x="97" y="276" width="156" height="25" rx="6"
+            fill="url(#gift-lid)" stroke="#963e42" stroke-width="2"/>
+          <rect x="163" y="276" width="25" height="25" fill="url(#ribbon)"/>
+          <path d="M175 278C132 258 137 238 156 241C171 244 175 265 175 278C181 258 203 234 215 245C229 259 199 274 175 278Z"
+            fill="none" stroke="url(#ribbon)" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="175" cy="278" r="7" fill="#d5ad68"/>
+        </g>
+
+        <!-- Clickable present -->
+        <g class="gift" tabindex="0" role="button" aria-label="Open the Christmas present">
+          <rect x="94" y="270" width="162" height="39" fill="transparent"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="prompt">Tap the present to open your surprise</div>
+    <button class="reset" type="button">Close the present ↺</button>
+  </div>
+</section>
+
+<script>
+(() => {
+  const root = document.getElementById('bear-gift-scene');
+
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+
+  const gift = root.querySelector('.gift');
+  const reset = root.querySelector('.reset');
+
+  function openGift() {
+    root.classList.add('open');
+  }
+
+  function closeGift() {
+    root.classList.remove('open');
+  }
+
+  gift.addEventListener('click', openGift);
+
+  gift.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openGift();
+    }
+  });
+
+  reset.addEventListener('click', closeGift);
+})();
+</script>
+
     <section class="section">
       <div class="eyebrow">the little things ✧</div>
       <h2>Things I want more of</h2>
@@ -165,7 +412,5 @@ form.addEventListener('submit',function(event){
   }
 })();
 </script>
-</body>
-</html>
 </body>
 </html>
