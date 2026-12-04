@@ -335,15 +335,19 @@ h1 em{
   to{opacity:.48;filter:brightness(.8)}
 }
 
-/* SNOWFALL */
+/* CHRISTMAS SNOWFALL */
 
 .snow{
   position:fixed;
-  top:-20px;
-  z-index:15;
+  top:-30px;
+  z-index:99999;
+  display:block;
   color:#fff;
-  font-size:12px;
-  text-shadow:0 0 5px #9aa99a,0 0 9px #dce8df;
+  font-size:16px;
+  text-shadow:
+    0 0 5px #9aa99a,
+    0 0 9px #dce8df,
+    0 0 14px #ffffff;
   pointer-events:none;
   user-select:none;
   will-change:transform;
@@ -533,8 +537,13 @@ footer{
   .lights{height:34px}
 }
 
+/* REDUCED MOTION
+   Keep snow animation running even when reduced motion is enabled. */
+
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
+  *:not(.snow),
+  *:not(.snow)::before,
+  *:not(.snow)::after{
     animation-duration:.01ms!important;
     animation-iteration-count:1!important;
     scroll-behavior:auto!important;
@@ -553,6 +562,8 @@ footer{
   <span class="winter-friend mid-left">🦌</span>
   <span class="winter-friend mid-right">⛄</span>
 </div>
+
+<!-- SNOWFALL LIVES OUTSIDE #app SO IT CANNOT BE CLIPPED -->
 
 <div id="app">
 
@@ -945,22 +956,17 @@ openingHeart.addEventListener('click', function(){
 })();
 
 
-/* CONTINUOUS SNOWFALL */
+/* CONTINUOUS CHRISTMAS SNOWFALL */
 
 (function makeSnow(){
 
-  // Respect the browser's reduced-motion setting
-  const reduced = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  ).matches;
+  // Prevent duplicate snowfall
+  if(document.querySelector('.snow')) return;
 
-  if(reduced) return;
-
-  // Different snowflake characters
   const flakes = ['❄','❅','❆','·'];
 
-  // Create 80 individual snowflakes
-  for(let i = 0; i < 80; i++){
+  // Create 100 individual snowflakes
+  for(let i = 0; i < 100; i++){
 
     const flake = document.createElement('span');
 
@@ -969,26 +975,26 @@ openingHeart.addEventListener('click', function(){
     flake.textContent =
       flakes[Math.floor(Math.random() * flakes.length)];
 
-    // Random horizontal starting position
+    // Random horizontal position
     flake.style.left = (Math.random() * 100) + 'vw';
 
     // Random falling speed
     flake.style.animationDuration =
-      (8 + Math.random() * 12) + 's';
+      (7 + Math.random() * 13) + 's';
 
-    // Random starting delay
+    // Random starting position in animation
     flake.style.animationDelay =
       (-Math.random() * 20) + 's';
 
     // Random transparency
     flake.style.opacity =
-      (0.4 + Math.random() * 0.6);
+      (0.45 + Math.random() * 0.55);
 
     // Random snowflake size
     flake.style.fontSize =
-      (10 + Math.random() * 15) + 'px';
+      (10 + Math.random() * 17) + 'px';
 
-    // Add snowflake to the page
+    // Add snowflake directly to body, outside #app
     document.body.appendChild(flake);
 
   }
@@ -996,9 +1002,6 @@ openingHeart.addEventListener('click', function(){
 })();
 
 </script>
-
-</body>
-</html>
 
 </body>
 </html>
